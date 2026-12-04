@@ -54,6 +54,11 @@ const packageRuleById = {
   hibiscus: businessRules.venueWeddingPackages.find((pkg) => pkg.name === 'Hibiscus'),
   'signature-wedding': businessRules.venueWeddingPackages.find((pkg) => pkg.name === 'Plumeria'),
 };
+const weddingCardDescriptions: Partial<Record<string, string>> = {
+  gardenia: packageRuleById.gardenia?.salesDescription,
+  orchid: packageRuleById.orchid?.salesDescription,
+  hibiscus: packageRuleById.hibiscus?.salesDescription,
+};
 const packagePlanningData = Object.fromEntries(
   Object.entries(packageRuleById).map(([id, pkg]) => [id, pkg ? {
     name: pkg.publicName,
@@ -149,7 +154,7 @@ const badgeClass = {
               <span class:list={['eyebrow pr-20', item.featured ? 'text-[var(--koa-amber-light)]' : 'text-[var(--koa-clay)]']}>{item.featured ? 'Signature experience' : 'Wedding collection'}</span>
               <span class="display mt-3 flex min-h-[3.25rem] items-start text-3xl">{item.name.replace(' Wedding Collection','').replace('Koa’s Signature Wedding Experience','Signature')}</span>
               <span class:list={['mt-3 block text-xs font-black uppercase tracking-[.12em]', item.featured ? 'text-[var(--koa-amber-light)]' : 'text-[var(--koa-forest)]']}>{item.priceLabel}</span>
-              <span class:list={['mt-4 block text-sm leading-6', item.featured ? 'text-white/72' : 'text-[var(--koa-ink)]/58']}>{item.description}</span>
+              <span class:list={['mt-4 block text-sm leading-6', item.featured ? 'text-white/72' : 'text-[var(--koa-ink)]/58']}>{weddingCardDescriptions[item.id] ?? item.description}</span>
               {packageRuleById[item.id] && (
                 <>
                   <PackageCapacityComparison furnitureCoverage={packageRuleById[item.id]?.includedFurnitureCoverage || 'See package details'} compact dark={Boolean(item.featured)} showVenueCapacity={false} />
